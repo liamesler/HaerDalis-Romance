@@ -5,7 +5,7 @@
 BACKUP ~haerdalisromance/backup~
 AUTHOR ~kae@spellholdstudios.net~
 VERSION ~v2.3~
-README ~haerdalisromance/translations/%LANGUAGE%/haerdalisromance_readme.html~
+README ~haerdalisromance/translations/%LANGUAGE%/haerdalisromance_readme.html~ ~haerdalisromance/haerdalisromance_readme.html~
 
 ALWAYS
 // eet compatibility
@@ -20,16 +20,17 @@ OUTER_FOR (i=1; i<=10; i=i+1) BEGIN
   OUTER_SET EVAL ~%name_source%~ = bg2_chapter
 END
 
-  // Borrowed from Edwin Romance: convert strings to UTF-8 for BGEE/BG2EE
+  // Borrowed from Edwin Romance: handle text encoding for EE and original games
 
-  // setup.tra contains in game texts as well as installation texts
-  // and need to be converted
+  // All tra files are stored as UTF-8 and converted for the original games.
+  // setup.tra also contains in-game texts, so it is reloaded after conversion
   ACTION_DEFINE_ARRAY noconvert BEGIN END
   ACTION_DEFINE_ARRAY reload BEGIN setup END
 
   LAF HANDLE_CHARSETS
     INT_VAR
       infer_charset = 1
+      from_utf8 = 1
     STR_VAR
       tra_path = EVAL ~%MOD_FOLDER%/translations~
       // charset_table = charsets // Use HANDLE_CHARSETS built-in rule for charset choice
@@ -44,6 +45,9 @@ AUTO_TRA ~haerdalisromance/translations/%s~
 LANGUAGE ~English~
          ~English~
          ~haerdalisromance/translations/english/setup.tra~
+LANGUAGE ~Simplified Chinese~
+         ~schinese~
+         ~haerdalisromance/translations/schinese/setup.tra~
 
 // --------------------------------------------
 // haerdalisromance NPC Mod v2.0
