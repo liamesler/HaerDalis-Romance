@@ -123,6 +123,7 @@ BUT_ONLY_IF_IT_CHANGES    */
 
 // Compiling dialogue...
 COMPILE ~haerdalisromance/dialogue/lovetalks.d~
+COMPILE ~haerdalisromance/dialogue/slayer_exit.d~ // must come before interjections.d
 COMPILE ~haerdalisromance/dialogue/interjections.d~
 COMPILE ~haerdalisromance/dialogue/pid.d~
 COMPILE ~haerdalisromance/dialogue/banter.d~

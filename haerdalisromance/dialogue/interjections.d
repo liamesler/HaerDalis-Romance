@@ -284,7 +284,7 @@ SAY @79
 + ~!Class(Player1,SORCERER) !Class(Player1,MAGE_ALL)~ + @82 DO ~SetGlobal("LS_Haer_Spellhold","GLOBAL",2)~ + LS_hdintj2.crazy1
 + ~OR(2) Class(Player1,SORCERER) Class(Player1,MAGE_ALL)~ + @82 DO ~SetGlobal("LS_Haer_Spellhold","GLOBAL",2)~ + LS_hdintj2.crazy2
 + ~OR(3) Class(Player1,SORCERER) Class(Player1,MAGE_ALL) Class(Player1,BARD_ALL)~ + @83 DO ~SetGlobal("LS_Haer_Spellhold","GLOBAL",2)~ + LS_hdintj2.magic
-++ @84 + LS_hdintj2.shush
+++ @84 DO ~SetGlobal("LS_Haer_Spellhold","GLOBAL",2)~ + LS_hdintj2.shush
 END
 
 IF ~~ LS_hdintj2.mean
@@ -1442,7 +1442,7 @@ IF ~Global("LS_RE_Noober","GLOBAL",1) Global("RE_NooberFlirt","GLOBAL",1)~ LS_re
 SAY @124
 = @495
 = @496
-IF ~~ DO ~SetGlobal("LS_RE_Anishai","GLOBAL",2)~ EXIT
+IF ~~ DO ~SetGlobal("LS_RE_Noober","GLOBAL",2)~ EXIT
 END
 
 // Old Ribald's Speciality, comment
